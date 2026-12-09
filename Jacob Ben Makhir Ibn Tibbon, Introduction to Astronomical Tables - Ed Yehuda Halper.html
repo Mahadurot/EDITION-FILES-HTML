@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jacob Ben Makhir Ibn Tibbon,  <i>Introduction to Astronomical Tables</i></title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Times New Roman', serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .scholarly-container {
+            width: 100%;
+            min-height: 100vh;
+            background: white;
+        }
+        
+        /* Header styling to match Mahadurot website */
+        .scholarly-header {
+            background: #2d5a2d;
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+        
+        .mahadurot-logo {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            font-family: 'Times New Roman', serif;
+        }
+        
+        .logo-subtitle {
+            font-size: 11px;
+            color: #a8c8a8;
+            font-weight: normal;
+            letter-spacing: 0.5px;
+            margin-top: -2px;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-nav {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        
+        .nav-link:hover {
+            color: #a8c8a8;
+        }
+        
+        /* Main content layout */
+        .scholarly-main {
+            display: flex;
+            min-height: calc(100vh - 60px);
+        }
+        
+        .content-area {
+            flex: 1;
+            padding: 30px 60px;
+            background: white;
+            max-width: calc(100% - 300px);
+        }
+        
+        .title-section {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .text-content {
+            margin-bottom: 40px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        
+        .apparatus-section {
+            border-top: 2px solid #333;
+            padding-top: 30px;
+            margin-top: 50px;
+        }
+
+        .column-header {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        /* Sigla sidebar */
+        .sigla-sidebar {
+            width: 300px;
+            background: #f8f9fa;
+            border-left: 1px solid #e0e0e0;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            height: calc(100vh - 60px);
+            overflow-y: auto;
+        }
+        
+        .sigla-navigation {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .sigla-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2d5a2d;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid #2d5a2d;
+            padding-bottom: 10px;
+        }
+        
+        .sigla-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .sigla-item {
+            margin-bottom: 12px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .sigla-item:hover {
+            background: #e9ecef;
+            border-color: #2d5a2d;
+        }
+        
+        .sigla-item.active {
+            background: #e8f5e8;
+            border-color: #2d5a2d;
+            box-shadow: 0 2px 4px rgba(45, 90, 45, 0.2);
+        }
+
+        .sigla-item.reference-only {
+            opacity: 0.6;
+            cursor: default;
+            border: 1px dashed #ccc;
+            background: #fafafa;
+        }
+
+        .sigla-item.reference-only:hover {
+            background: #fafafa;
+            border-color: #ccc;
+        }
+
+        .sigla-reference-separator {
+            list-style: none;
+            margin-top: 16px;
+            margin-bottom: 8px;
+            border-top: 1px solid #ddd;
+            padding-top: 12px;
+        }
+
+        .reference-title {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sigla-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+        
+        .sigla-symbol {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2d5a2d;
+        }
+        
+        .sigla-short-title {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .sigla-long-title {
+            font-size: 12px;
+            color: #888;
+            font-style: italic;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 1024px) {
+            .scholarly-main {
+                flex-direction: column;
+            }
+            
+            .content-area {
+                max-width: 100%;
+                padding: 20px;
+            }
+            
+            .sigla-sidebar {
+                width: 100%;
+                height: auto;
+                position: static;
+                border-left: none;
+                border-top: 1px solid #e0e0e0;
+            }
+            
+            .sigla-navigation {
+                margin-top: 20px;
+            }
+            
+            .sigla-list {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .sigla-item {
+                flex: 1;
+                min-width: 120px;
+                margin-bottom: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .scholarly-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .header-nav {
+                gap: 15px;
+            }
+            
+            .nav-link {
+                font-size: 12px;
+            }
+            
+            .content-area {
+                padding: 15px;
+            }
+            
+            .sigla-item {
+                min-width: 100px;
+            }
+        }
+        
+        .preview-title {
+            font-size: 32px;
+            font-weight: normal;
+            margin-bottom: 15px;
+            text-align: center;
+            color: #333;
+            font-style: italic;
+            line-height: 1.3;
+        }
+        
+        .preview-subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 10px;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .preview-footer {
+            margin-top: 32px;
+            padding-top: 12px;
+            font-size: 14px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .footer-separator {
+            border: none;
+            border-top: 1px solid #ccc;
+            margin-bottom: 12px;
+        }
+
+        .paragraph {
+            margin-bottom: 24px;
+            font-size: 18px;
+            line-height: 1.8;
+            text-align: justify;
+            padding: 0;
+            border-radius: 0;
+            transition: none;
+        }
+        
+        .paragraph:hover {
+            background-color: transparent;
+        }
+        
+        .paragraph-number {
+            font-weight: bold;
+            color: #2d5a2d;
+            margin-right: 12px;
+            font-size: 16px;
+            vertical-align: top;
+        }
+        
+        .sentence {
+            display: inline;
+            margin: 0;
+            padding: 0;
+            border-radius: 0;
+            transition: none;
+        }
+        
+        .sentence:hover {
+            background-color: transparent;
+        }
+        
+        .sentence-number {
+            font-size: 12px;
+            color: #2d5a2d;
+            vertical-align: super;
+            margin-right: 4px;
+            font-weight: bold;
+        }
+        
+        .variant {
+            background: transparent;
+            padding: 0;
+            border-radius: 0;
+            margin: 0;
+            font-weight: normal;
+        }
+        
+        .variant.omitted {
+            font-size: 0;
+            line-height: 0;
+            color: transparent;
+            min-width: 2em;
+            height: 1em;
+            background: #e0e0e0;
+            border-radius: 2px;
+            vertical-align: baseline;
+        }
+
+        .apparatus-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: #333;
+            text-align: left;
+        }
+        
+        .apparatus-paragraph {
+            margin-bottom: 30px;
+            padding: 0;
+            border-radius: 0;
+            transition: none;
+        }
+
+        .apparatus-paragraph:hover {
+            background-color: transparent;
+        }
+
+        .apparatus-paragraph-header {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .apparatus-sentences {
+            list-style: decimal;
+            padding-left: 25px;
+            margin: 0;
+        }
+
+        .apparatus-sentence {
+            margin-bottom: 12px;
+            padding: 0;
+            border-radius: 0;
+            transition: none;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .apparatus-sentence:hover {
+            background-color: transparent;
+        }
+
+        .apparatus-variants {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .apparatus-variants li {
+            margin-bottom: 4px;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .apparatus-note {
+            font-size: 14px;
+            color: #666;
+            margin-top: 8px;
+            margin-left: 20px;
+        }
+        
+        .omission {
+            font-style: italic;
+            color: #666;
+        }
+        
+        .sigla-chosen {
+            font-weight: bold;
+            color: #2d5a2d;
+        }
+
+        .lemma {
+            font-weight: normal;
+        }
+
+        .sigla-variant {
+            font-weight: normal;
+            color: #1976D2;
+        }
+        
+        .note {
+            background: transparent;
+            padding: 0;
+            border-radius: 0;
+            font-size: 14px;
+            color: #666;
+            margin-left: 8px;
+            font-style: italic;
+        }
+
+        .paragraph .note {
+            display: none;
+        }
+
+        .apparatus .note {
+            display: inline;
+            font-style: italic;
+            color: #666;
+        }
+
+        del {
+            text-decoration: line-through;
+            color: inherit;
+        }
+
+        /* Sigla coloring in text - removed to prevent bold variants */
+        
+        /* RTL Support */
+        .rtl-export .content-area {
+            direction: rtl;
+            text-align: right;
+        }
+        
+        .rtl-export .text-content {
+            direction: rtl;
+            text-align: right;
+        }
+        
+        .rtl-export .apparatus-section {
+            direction: rtl;
+            text-align: right;
+        }
+        
+        .rtl-export .paragraph {
+            text-align: justify;
+        }
+        
+        .rtl-bracket-fixes {
+            unicode-bidi: isolate;
+        }
+        
+        .paragraph-number {
+            font-weight: bold;
+            color: #666;
+            margin-right: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            padding: 2px 4px;
+            border-radius: 2px;
+        }
+        
+        .paragraph-number:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .sentence-number {
+            font-size: 10px;
+            color: #999;
+            vertical-align: super;
+            margin-right: 2px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            padding: 1px 2px;
+            border-radius: 2px;
+        }
+        
+        .sentence-number:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .apparatus-paragraph-header {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 12px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .apparatus-paragraph-header:first-child {
+            margin-top: 0;
+        }
+
+        .apparatus-paragraph-header:hover {
+            text-decoration: underline;
+        }
+        
+        .clicked-highlight {
+            background-color: #ffffcc !important;
+            transition: background-color 0.3s;
+        }
+        
+        /* Hover preview styling */
+        #hoverPreview {
+            position: fixed;
+            max-width: 360px;
+            background: rgba(0,0,0,0.9);
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.4;
+            z-index: 9999;
+            display: none;
+            pointer-events: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            border: 1px solid #4CAF50;
+        }
+        
+        #hoverPreview .hover-entry {
+            margin-bottom: 8px;
+            padding: 2px 0;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        #hoverPreview .hover-number {
+            color: #4CAF50 !important;
+            font-weight: bold;
+            margin-right: 4px;
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+        
+        #hoverPreview .hover-text {
+            color: #fff !important;
+            line-height: 1.4;
+            flex: 1;
+            font-size: 12px;
+        }
+        
+        #hoverPreview .hover-separator {
+            height: 1px;
+            background: #666;
+            margin: 6px 0;
+            border-radius: 1px;
+        }
+    
+    </style>
+</head>
+<body class="rtl-export">
+    <div class="scholarly-container">
+        <!-- Header with Mahadurot branding -->
+        <div class="scholarly-header">
+            <div class="header-left">
+                <div class="mahadurot-logo">
+                    <span class="logo-text">Mahadurot:</span>
+                    <span class="logo-subtitle">Modular • Hebrew • Digitally • Rendered • Texts</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <nav class="header-nav">
+                    <a href="#" class="nav-link">Academic Board</a>
+                    <a href="#" class="nav-link">Our Technology</a>
+                    <a href="#" class="nav-link">Our Sponsors</a>
+                </nav>
+            </div>
+        </div>
+        
+        <!-- Main content area -->
+        <div class="scholarly-main">
+            <!-- Left content area -->
+            <div class="content-area">
+                <div class="title-section">
+                    <div class="preview-title">Jacob Ben Makhir Ibn Tibbon,  <i>Introduction to Astronomical Tables</i></div><div class="preview-subtitle">Edited by Yehuda Halper</div>
+                </div>
+                <div class="text-content" id="reading-area">
+                    <!-- Text content will be populated here -->
+                </div>
+                <div class="apparatus-section" id="apparatus-area">
+                    <!-- Apparatus will be populated here -->
+                </div>
+                <footer class="preview-footer"><hr class="footer-separator">Preparation of this edition was funded by the Israel Science Foundation, Research Grant #622/22: "Samuel Ibn Tibbon's Explanation of Foreign Terms and the Foundations of Philosophy in Hebrew," Principle Investigator: Prof. Yehuda Halper</footer>
+            </div>
+
+            <!-- Right sidebar with sigla navigation -->
+            <div class="sigla-sidebar">
+                <div class="sigla-navigation" id="sigla-navigation">
+                    <!-- Sigla navigation will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Embedded data
+        const documentData = {"title":{"book_name":"Jacob Ben Makhir Ibn Tibbon,  <i>Introduction to Astronomical Tables</i>","editor":"Yehuda Halper","citation_info":"Mahadurot","publication_date":"2025-08-22"},"footer":"Preparation of this edition was funded by the Israel Science Foundation, Research Grant #622/22: \"Samuel Ibn Tibbon's Explanation of Foreign Terms and the Foundations of Philosophy in Hebrew,\" Principle Investigator: Prof. Yehuda Halper","sigla":[{"symbol":"P","short_title":"Parma 2770","long_title":"Parma, Italy, Biblioteca Palatina cod. 2770"},{"symbol":"F","short_title":"Florence 1093","long_title":"Florence, Italy, Laurentian Library, Ms. Ashb. 1093"},{"symbol":"N","short_title":"Parma 2113","long_title":"Parma, Italy, Biblioteca Palatina cod. 2113"},{"symbol":"B","short_title":"Paris 1064","long_title":"Paris, France, Bibliothèque nationale de France, MS heb. 1064"},{"symbol":"P*","short_title":"Parma 2770 - corr","long_title":"Parma, Italy, Biblioteca Palatina cod. 2770 - corrigenda"},{"symbol":"O","short_title":"Oxford 95","long_title":"Oxford, UK, Bodleian Library MS. Marshall Or. 95"},{"symbol":"O+","short_title":"Oxford 95 - add","long_title":"Oxford, UK, Bodleian Library MS. Marshall Or. 95 - addenda"},{"symbol":"M","short_title":"Parma 2112","long_title":"Parma, Italy, Biblioteca Palatina cod. 2112"}],"body":"[[[[לשונות ספר האלמנך כלה הפתיחה]{M | om. F,P,N,B,O} [כי אראה שמיך מעשה אצבעתיך ירח וכוכבים אשר כוננת//{תהילים ח:ד}]{O | om. P,F,N,B}]]][אמר יעקב בן מכיר [[[בן תבון ההררי]{N,B,F,M,P} [הררי בן תבון נ\"ע]{O}]]: לפי שרבו האנשים החפצים בחכמת התכונה והחושקים [[[בה]{O | om. P,F,N,M,B}]] ומעטו [[[מאד המעיינים]{P,F,N,M,B}[מעיינים בה]{O}]] והיה זה לשתי סבות]:\n\n[[[[האחד]{P} [האחת]{N,M,O,B,F}]]   [לקושיה]{P}[לקשיה]{N,F,B,M,O} ועמקה לפי שרבים [מאישי]{P,F,N,B} [מאשי]{M} [מאנשי]{O} [[[השכל והתבונה]{P,F,N,M,B} [שכל והבנה]{O}]] יקשה עליהם לצייר הצורות [השטחיות]{P,F,M,N,B} [שטח']{O}] [[[[אם]{P} [אף]{N,F,M,B,O}]] כי הגשמיות ובפרט צורות המחודדים [והכדורים]{F,P,M,B} [והכדוריים]{N,O}].\n\n[ועוד כי [[[כל]{P,F,B,M} [בכל]{N,O}]] חכמה [[[כשיושגו]{P}[כשישיגו]{F,M,N,B,O}]] אותה או קצתה תשאר בלב [[[ימים]{P} [ימים רבים]{F,M,N,B,O}]]  עד שיגרום השכחה להאבידה]. [ובזאת החכמה צריך בכל יום לדעת אותה//{Unclear O} [ולחשב]{P,F,M,N,B} [ולחשוב]{O} מקום הכוכבים ודבוקם ונגודם]. \n\n[[[[והשנית]{O,P,F,M,B} [והסבה השנית]{N}]] שבזאת החכמה לא יוכל [[[האדם]{F,P,M,B} [אדם]{N,O}]] להרויח בה כמו בחכמת [[[הרפואה]{F,P,M,O,B} [הרפואות]{N}]] [[[או בחכמת]{P,F,M,N,B} [ובחכמת]{O}]] הדינין]. [ורוב בני אדם רודפים אחר הממון]. [וגם אלה לחכמים [[[שאף]{F,M,P,B,O} [ואף]{N}]] שידוע [[[להם שהשגת]{O} [כי השגת]{P,F,M,N,B}]] [[[החכמים]{F,M,P,B} [החכמה]{N,O}]] [[[היא]{F,M,P,B} [הוא]{N,O}]] הריוח היותר גדול, צריך להם שאם יתעסקו בחכמה שיחיו בה [[[ויעזרו בה]{P,F,M,N,B | om. O}]] להחיזקה בידם]. [[[[ואם]{F,M,P,B,O} [שאם]{N}]] אין קמח אין תורה]. [ולא נתנה [זאת החכמה]{P,F,M,N,B} [החכמה הזאת]{O} כי אם לאשר לחמם נתן [ומימיהם]{P,F,M,N,B} [מימיהם]{O} נאמנים]. [והנה הפצירו בי קצת מנכבדי העיון לעשות תקון [[[כוכבים]{F,B,M,O}[הכוכבים]{P,N}]] להקל [עליהם]{P,F,M,N,B}[מעליהם]{O} לבל [[[יתבטלו]{F,M,P,B,O} [יבטלו]{N}]] מהתמדת עיונם].\n\n[וכבר ראיתי זאת המלאכה [[[כבר נעשית]{F,M,P,B} [כבר נעשת]{O} [נעשית כבר]{N}]] על ידי [[[אמרניוס אמרניות]{P} [ארמאניות]{O} [ארמניות]{F, P*,M,N,B}]] [[[שהיה]{P,F,M,N,B | om. O}]] אחד מתלמידי [[[תלמי המלך]{F,P,B,M,O} [אמלך]{N}]]] [וכבר נפל בה [[[שבוש]{O} [השבוש]{P,F,M,N,B}]] [[[בארך]{F,M,P,B} [לאורך]{N,O}]] [[[הזמנים]{P,F,M,N,B} [זמן]{O}]] עד שלא יוכל אדם לקבל שום תועלת בה]. [ובא אחריו כשש מאות שנה [[[אסחק אלדרך]{F,P} [אסחק אלארף]{M} [אסחק אלדרף?]{B}  [אצחק אלזרקאל]{O} [אבחק אל זרקאל]{N}]] הידוע [[[בשביליה]{F,M,P*,B} [בשיביליאה]{O} [בשביליאה]{P} [בשבוליאה]{N}]] //{Sevilla}] [והוא [[[היא]{P,F,N,B} [היה]{O,M}]] בזמן ארבע [[[מאות]{B} [מאות שנה]{P,F,M,N,O} [היא שנת ד' אלף תשפב לעולם]{O+}]] לחשבון [הישמעלים]{F,P,B} [הישמעאלים]{M,N}] [ישמעאלים]{O}] [ותקן [[[אותם]{P,F,M,N,B | om. O}]] ושפץ אותם ונתן [[[דרך]{F,M,P,B,O} [הדרך]{N}]] באי זה לוח יכנס [[[האדם]{P,F,N} [אדם]{B,O,M}]] בכל כוכב [[[וכוכב]{P,F,M,N,B | om. O}]]]. [ולא היה ראוי לכיוצא בו לעשות זאת כי אחר שהיה [[[זמן]{F,M,P,B} [הזמן]{N,O}]] כל כך ארוך כבר נכנס [[[בה]{P} [בו]{N,M,F,B,O}]] ההפסד], [כי אע\"פ שבמהלך השוה יוכל אדם לעשות לו//{unclear O} סבוב לקבעו [[[בזמן]{F,M,P,B} [לזמן]{N,O}]] [[[וליתן]{M,N,B,O}[ולתן]{F}[ולתת]{P}]] בו דרך להוסיף בו מזמן לזמן או לחסר ממנו], [הנה גם כן יתרבה [[[או יתחסר]{P,F,M,N,B | om. O}]] החק השוה [לכוכב]{P,F,M,N,B} [לככב]{O} ההוא ובעבור זה יתחלף תקון [הכוכב]{P,F,M,N,B}[הככב]{O}]. \n\n[וזה ידוע [[[למשכילים]{P,F,M,N,B} [למשכיל]{O}]] בזאת החכמה והיה לו לחדשם אולי נמנע [[[מזה]{P,F,M,N,B}[בזה]{O}]] מפני [[[העמל]{F,M,P,B | om. O} [העול]{N | om. O}]] [[[או מפני]{P,F,M,N,B | om. O}]] מונעים אחרים]. [גם ראיתי [[[בתקון]{P,F,M,N,B} [כתוב בתקון]{O}]] אשר עשה כי היה [[[מספק]{F,M,P,B} [מסופק]{N,O}]] אם [[[ארמניות]{P,F,M,N,B} [ארמאניות]{O}]] עשה אלו הלוחות לפי שנות [[[הקבטים]{P,M,F,O} [הקבטיס?]{B} [הקכטיים]{N}]] [[[ששנתם]{P,F,M,N,B}[שנתם]{O}]] אינה כי אם שס\"ה יום או לפי שנות אלסכנדר]. \n\n[סוף דבר הנה [[[אלו שני]{F,M,P,B} [שני אלו]{N,O}]] הלוחות הם ביד [[[אנשים רבים]{P,F,M,N,O} [אנשים]{B}]] אינם מקבלים שום תועלת בהם], [אבל לפי שראיתי אותם יש להם שגיאות רבות ואם יראה בעת אחת שיהיה [הכוכב]{P,F,M,N,B} [הככב]{O} במקום הראוי לו או קרוב ממנו [[[הוא בעת]{P,M,B} [בכת]{F} [הנה בעת]{N,O}]] אחרת ימצא בו חלוף גדול]. [לכן טרחתי לכבוד המחלים פני לשבר הלוחות ההם [[[ולעשותם]{P,F,M,N,B} [ולעשות]{O}]] חדשות ולהיות התחלתם אחר אלף ושלש מאות [[[לשנות]{P} [לשנת]{F,N,B,O}[שנה לשנת]{M}]] ההגשמה [[[והיא שנת ה' אלף ס' לעולם]{O+}]]] [ולכתוב בסוף דרך התקון לכל [[[כוכב וכוכב]{P,F,M,N,B} [ככב]{O}]] אחר עבור [[[שנת]{F,M,P,B} [שנות]{N,O}]] הסבוב אשר כתוב באלו הלוחות] [[[[אבל]{F,M,P,B} [ואולם]{O} [אולם]{N}]] [צריכים]{P,F,M,N,B} [צריכין]{O} אנו להחזיק טובה לראשונים שהם הראו לנו [[[את הדרך]{F,M,P,B,O} [הדרך]{N}]] אשר נלך בה ואת המעשה אשר נעשה [[[וחובין שש כנפים שנת ה' אלף ק\"כ לעולם]{O+}]]]. [ובלוחות הירח נטיתי מדרכיהם כי הם עשו דרך קרובה לדעת מקומה במהלכה השוה ולא [[[הקלו]{P,F,M,N,B}[הקדו]{O}]] בתקונה כלל וזה דרכם בה [[[שיהיה קצרה]{P,F,N} [קצרה]{B,M,O}]] וארוכה]. [ואני עשיתי דרך ארוכה וקצרה כי הארכתי בלוחות התקון כדי שיהיה נקל לדעת מקומה האמתי [[[לכל יום ויום]{P,F,M,N,B} [בכל יום]{O}]] בלי שום טורח [ועמל]{P,F,M,N,B | om. O}. [וזה החלי לעשות ובאלהים העזר]{P,F,N,B,O |om. M}]."};
+        const htmlBody = "<div class=\"paragraph\" data-number=\"1\"><span class=\"sentence\" data-number=\"1\"><span class=\"apparatus-entry\" data-number=\"1\"><span class=\"variant\" data-siglas=\"M\" data-pipe-group=\"1\">לשונות ספר האלמנך כלה הפתיחה</span><span class=\"variant omitted\" data-siglas=\"F,P,N,B,O\" data-pipe-group=\"1\">om.</span> <span class=\"variant\" data-siglas=\"O\" data-pipe-group=\"2\">כי אראה שמיך מעשה אצבעתיך ירח וכוכבים אשר כוננת<span class=\"note\" data-lemma=\"כוננת\">תהילים ח:ד</span></span><span class=\"variant omitted\" data-siglas=\"P,F,N,B\" data-pipe-group=\"2\">om.</span></span></span><span class=\"sentence\" data-number=\"2\">אמר יעקב בן מכיר <span class=\"apparatus-entry\" data-number=\"2\"><span class=\"variant\" data-siglas=\"N,B,F,M,P\">בן תבון ההררי</span> <span class=\"variant\" data-siglas=\"O\">הררי בן תבון נ\"ע</span></span>: לפי שרבו האנשים החפצים בחכמת התכונה והחושקים <span class=\"apparatus-entry\" data-number=\"3\"><span class=\"variant\" data-siglas=\"O\" data-pipe-group=\"3\">בה</span><span class=\"variant omitted\" data-siglas=\"P,F,N,M,B\" data-pipe-group=\"3\">om.</span></span> ומעטו <span class=\"apparatus-entry\" data-number=\"4\"><span class=\"variant\" data-siglas=\"P,F,N,M,B\">מאד המעיינים</span><span class=\"variant\" data-siglas=\"O\">מעיינים בה</span></span> והיה זה לשתי סבות</span>:</div>\n<div class=\"paragraph\" data-number=\"2\"><span class=\"sentence\" data-number=\"3\"><span class=\"apparatus-entry\" data-number=\"5\"><span class=\"variant\" data-siglas=\"P\">האחד</span> <span class=\"variant\" data-siglas=\"N,M,O,B,F\">האחת</span></span>   <span class=\"variant\" data-siglas=\"P\">לקושיה</span><span class=\"variant\" data-siglas=\"N,F,B,M,O\">לקשיה</span> ועמקה לפי שרבים <span class=\"variant\" data-siglas=\"P,F,N,B\">מאישי</span> <span class=\"variant\" data-siglas=\"M\">מאשי</span> <span class=\"variant\" data-siglas=\"O\">מאנשי</span> <span class=\"apparatus-entry\" data-number=\"6\"><span class=\"variant\" data-siglas=\"P,F,N,M,B\">השכל והתבונה</span> <span class=\"variant\" data-siglas=\"O\">שכל והבנה</span></span> יקשה עליהם לצייר הצורות <span class=\"variant\" data-siglas=\"P,F,M,N,B\">השטחיות</span> <span class=\"variant\" data-siglas=\"O\">שטח'</span></span> <span class=\"sentence\" data-number=\"4\"><span class=\"apparatus-entry\" data-number=\"7\"><span class=\"variant\" data-siglas=\"P\">אם</span> <span class=\"variant\" data-siglas=\"N,F,M,B,O\">אף</span></span> כי הגשמיות ובפרט צורות המחודדים <span class=\"variant\" data-siglas=\"F,P,M,B\">והכדורים</span> <span class=\"variant\" data-siglas=\"N,O\">והכדוריים</span></span>.</div>\n<div class=\"paragraph\" data-number=\"3\"><span class=\"sentence\" data-number=\"5\">ועוד כי <span class=\"apparatus-entry\" data-number=\"8\"><span class=\"variant\" data-siglas=\"P,F,B,M\">כל</span> <span class=\"variant\" data-siglas=\"N,O\">בכל</span></span> חכמה <span class=\"apparatus-entry\" data-number=\"9\"><span class=\"variant\" data-siglas=\"P\">כשיושגו</span><span class=\"variant\" data-siglas=\"F,M,N,B,O\">כשישיגו</span></span> אותה או קצתה תשאר בלב <span class=\"apparatus-entry\" data-number=\"10\"><span class=\"variant\" data-siglas=\"P\">ימים</span> <span class=\"variant\" data-siglas=\"F,M,N,B,O\">ימים רבים</span></span>  עד שיגרום השכחה להאבידה</span>. <span class=\"sentence\" data-number=\"6\">ובזאת החכמה צריך בכל יום לדעת אותה<span class=\"note\" data-lemma=\"אותה\">Unclear O</span> <span class=\"variant\" data-siglas=\"P,F,M,N,B\">ולחשב</span> <span class=\"variant\" data-siglas=\"O\">ולחשוב</span> מקום הכוכבים ודבוקם ונגודם</span>. </div>\n<div class=\"paragraph\" data-number=\"4\"><span class=\"sentence\" data-number=\"7\"><span class=\"apparatus-entry\" data-number=\"11\"><span class=\"variant\" data-siglas=\"O,P,F,M,B\">והשנית</span> <span class=\"variant\" data-siglas=\"N\">והסבה השנית</span></span> שבזאת החכמה לא יוכל <span class=\"apparatus-entry\" data-number=\"12\"><span class=\"variant\" data-siglas=\"F,P,M,B\">האדם</span> <span class=\"variant\" data-siglas=\"N,O\">אדם</span></span> להרויח בה כמו בחכמת <span class=\"apparatus-entry\" data-number=\"13\"><span class=\"variant\" data-siglas=\"F,P,M,O,B\">הרפואה</span> <span class=\"variant\" data-siglas=\"N\">הרפואות</span></span> <span class=\"apparatus-entry\" data-number=\"14\"><span class=\"variant\" data-siglas=\"P,F,M,N,B\">או בחכמת</span> <span class=\"variant\" data-siglas=\"O\">ובחכמת</span></span> הדינין</span>. <span class=\"sentence\" data-number=\"8\">ורוב בני אדם רודפים אחר הממון</span>. <span class=\"sentence\" data-number=\"9\">וגם אלה לחכמים <span class=\"apparatus-entry\" data-number=\"15\"><span class=\"variant\" data-siglas=\"F,M,P,B,O\">שאף</span> <span class=\"variant\" data-siglas=\"N\">ואף</span></span> שידוע <span class=\"apparatus-entry\" data-number=\"16\"><span class=\"variant\" data-siglas=\"O\">להם שהשגת</span> <span class=\"variant\" data-siglas=\"P,F,M,N,B\">כי השגת</span></span> <span class=\"apparatus-entry\" data-number=\"17\"><span class=\"variant\" data-siglas=\"F,M,P,B\">החכמים</span> <span class=\"variant\" data-siglas=\"N,O\">החכמה</span></span> <span class=\"apparatus-entry\" data-number=\"18\"><span class=\"variant\" data-siglas=\"F,M,P,B\">היא</span> <span class=\"variant\" data-siglas=\"N,O\">הוא</span></span> הריוח היותר גדול, צריך להם שאם יתעסקו בחכמה שיחיו בה <span class=\"apparatus-entry\" data-number=\"19\"><span class=\"variant\" data-siglas=\"P,F,M,N,B\" data-pipe-group=\"4\">ויעזרו בה</span><span class=\"variant omitted\" data-siglas=\"O\" data-pipe-group=\"4\">om.</span></span> להחיזקה בידם</span>. <span class=\"sentence\" data-number=\"10\"><span class=\"apparatus-entry\" data-number=\"20\"><span class=\"variant\" data-siglas=\"F,M,P,B,O\">ואם</span> <span class=\"variant\" data-siglas=\"N\">שאם</span></span> אין קמח אין תורה</span>. <span class=\"sentence\" data-number=\"11\">ולא נתנה <span class=\"variant\" data-siglas=\"P,F,M,N,B\">זאת החכמה</span> <span class=\"variant\" data-siglas=\"O\">החכמה הזאת</span> כי אם לאשר לחמם נתן <span class=\"variant\" data-siglas=\"P,F,M,N,B\">ומימיהם</span> <span class=\"variant\" data-siglas=\"O\">מימיהם</span> נאמנים</span>. <span class=\"sentence\" data-number=\"12\">והנה הפצירו בי קצת מנכבדי העיון לעשות תקון <span class=\"apparatus-entry\" data-number=\"21\"><span class=\"variant\" data-siglas=\"F,B,M,O\">כוכבים</span><span class=\"variant\" data-siglas=\"P,N\">הכוכבים</span></span> להקל <span class=\"variant\" data-siglas=\"P,F,M,N,B\">עליהם</span><span class=\"variant\" data-siglas=\"O\">מעליהם</span> לבל <span class=\"apparatus-entry\" data-number=\"22\"><span class=\"variant\" data-siglas=\"F,M,P,B,O\">יתבטלו</span> <span class=\"variant\" data-siglas=\"N\">יבטלו</span></span> מהתמדת עיונם</span>.</div>\n<div class=\"paragraph\" data-number=\"5\"><span class=\"sentence\" data-number=\"13\">וכבר ראיתי זאת המלאכה <span class=\"apparatus-entry\" data-number=\"23\"><span class=\"variant\" data-siglas=\"F,M,P,B\">כבר נעשית</span> <span class=\"variant\" data-siglas=\"O\">כבר נעשת</span> <span class=\"variant\" data-siglas=\"N\">נעשית כבר</span></span> על ידי <span class=\"apparatus-entry\" data-number=\"24\"><span class=\"variant\" data-siglas=\"P\">אמרניוס אמרניות</span> <span class=\"variant\" data-siglas=\"O\">ארמאניות</span> <span class=\"variant\" data-siglas=\"F,P*,M,N,B\">ארמניות</span></span> <span class=\"apparatus-entry\" data-number=\"25\"><span class=\"variant\" data-siglas=\"P,F,M,N,B\" data-pipe-group=\"5\">שהיה</span><span class=\"variant omitted\" data-siglas=\"O\" data-pipe-group=\"5\">om.</span></span> אחד מתלמידי <span class=\"apparatus-entry\" data-number=\"26\"><span class=\"variant\" data-siglas=\"F,P,B,M,O\">תלמי המלך</span> <span class=\"variant\" data-siglas=\"N\">אמלך</span></span></span> <span class=\"sentence\" data-number=\"14\">וכבר נפל בה <span class=\"apparatus-entry\" data-number=\"27\"><span class=\"variant\" data-siglas=\"O\">שבוש</span> <span class=\"variant\" data-siglas=\"P,F,M,N,B\">השבוש</span></span> <span class=\"apparatus-entry\" data-number=\"28\"><span class=\"variant\" data-siglas=\"F,M,P,B\">בארך</span> <span class=\"variant\" data-siglas=\"N,O\">לאורך</span></span> <span class=\"apparatus-entry\" data-number=\"29\"><span class=\"variant\" data-siglas=\"P,F,M,N,B\">הזמנים</span> <span class=\"variant\" data-siglas=\"O\">זמן</span></span> עד שלא יוכל אדם לקבל שום תועלת בה</span>. <span class=\"sentence\" data-number=\"15\">ובא אחריו כשש מאות שנה <span class=\"apparatus-entry\" data-number=\"30\"><span class=\"variant\" data-siglas=\"F,P\">אסחק אלדרך</span> <span class=\"variant\" data-siglas=\"M\">אסחק אלארף</span> <span class=\"variant\" data-siglas=\"B\">אסחק אלדרף?</span>  <span class=\"variant\" data-siglas=\"O\">אצחק אלזרקאל</span> <span class=\"variant\" data-siglas=\"N\">אבחק אל זרקאל</span></span> הידוע <span class=\"apparatus-entry\" data-number=\"31\"><span class=\"variant\" data-siglas=\"F,M,P*,B\">בשביליה</span> <span class=\"variant\" data-siglas=\"O\">בשיביליאה</span> <span class=\"variant\" data-siglas=\"P\">בשביליאה</span> <span class=\"variant\" data-siglas=\"N\">בשבוליאה</span></span><span class=\"note\" data-lemma=\"בשבוליאהN\">Sevilla</span></span> <span class=\"sentence\" data-number=\"16\">והוא <span class=\"apparatus-entry\" data-number=\"32\"><span class=\"variant\" data-siglas=\"P,F,N,B\">היא</span> <span class=\"variant\" data-siglas=\"O,M\">היה</span></span> בזמן ארבע <span class=\"apparatus-entry\" data-number=\"33\"><span class=\"variant\" data-siglas=\"B\">מאות</span> <span class=\"variant\" data-siglas=\"P,F,M,N,O\">מאות שנה</span> <span class=\"variant\" data-siglas=\"O+\">היא שנת ד' אלף תשפב לעולם</span></span> לחשבון <span class=\"variant\" data-siglas=\"F,P,B\">הישמעלים</span> <span class=\"variant\" data-siglas=\"M,N\">הישמעאלים</span></span> <span class=\"variant\" data-siglas=\"O\">ישמעאלים</span> <span class=\"sentence\" data-number=\"17\">ותקן <span class=\"apparatus-entry\" data-number=\"34\"><span class=\"variant\" data-siglas=\"P,F,M,N,B\" data-pipe-group=\"6\">אותם</span><span class=\"variant omitted\" data-siglas=\"O\" data-pipe-group=\"6\">om.</span></span> ושפץ אותם ונתן <span class=\"apparatus-entry\" data-number=\"35\"><span class=\"variant\" data-siglas=\"F,M,P,B,O\">דרך</span> <span class=\"variant\" data-siglas=\"N\">הדרך</span></span> באי זה לוח יכנס <span class=\"apparatus-entry\" data-number=\"36\"><span class=\"variant\" data-siglas=\"P,F,N\">האדם</span> <span class=\"variant\" data-siglas=\"B,O,M\">אדם</span></span> בכל כוכב <span class=\"apparatus-entry\" data-number=\"37\"><span class=\"variant\" data-siglas=\"P,F,M,N,B\" data-pipe-group=\"7\">וכוכב</span><span class=\"variant omitted\" data-siglas=\"O\" data-pipe-group=\"7\">om.</span></span></span>. <span class=\"sentence\" data-number=\"18\">ולא היה ראוי לכיוצא בו לעשות זאת כי אחר שהיה <span class=\"apparatus-entry\" data-number=\"38\"><span class=\"variant\" data-siglas=\"F,M,P,B\">זמן</span> <span class=\"variant\" data-siglas=\"N,O\">הזמן</span></span> כל כך ארוך כבר נכנס <span class=\"apparatus-entry\" data-number=\"39\"><span class=\"variant\" data-siglas=\"P\">בה</span> <span class=\"variant\" data-siglas=\"N,M,F,B,O\">בו</span></span> ההפסד</span>, <span class=\"sentence\" data-number=\"19\">כי אע\"פ שבמהלך השוה יוכל אדם לעשות לו<span class=\"note\" data-lemma=\"לו\">unclear O</span> סבוב לקבעו <span class=\"apparatus-entry\" data-number=\"40\"><span class=\"variant\" data-siglas=\"F,M,P,B\">בזמן</span> <span class=\"variant\" data-siglas=\"N,O\">לזמן</span></span> <span class=\"apparatus-entry\" data-number=\"41\"><span class=\"variant\" data-siglas=\"M,N,B,O\">וליתן</span><span class=\"variant\" data-siglas=\"F\">ולתן</span><span class=\"variant\" data-siglas=\"P\">ולתת</span></span> בו דרך להוסיף בו מזמן לזמן או לחסר ממנו</span>, <span class=\"sentence\" data-number=\"20\">הנה גם כן יתרבה <span class=\"apparatus-entry\" data-number=\"42\"><span class=\"variant\" data-siglas=\"P,F,M,N,B\" data-pipe-group=\"8\">או יתחסר</span><span class=\"variant omitted\" data-siglas=\"O\" data-pipe-group=\"8\">om.</span></span> החק השוה <span class=\"variant\" data-siglas=\"P,F,M,N,B\">לכוכב</span> <span class=\"variant\" data-siglas=\"O\">לככב</span> ההוא ובעבור זה יתחלף תקון <span class=\"variant\" data-siglas=\"P,F,M,N,B\">הכוכב</span><span class=\"variant\" data-siglas=\"O\">הככב</span></span>. </div>\n<div class=\"paragraph\" data-number=\"6\"><span class=\"sentence\" data-number=\"21\">וזה ידוע <span class=\"apparatus-entry\" data-number=\"43\"><span class=\"variant\" data-siglas=\"P,F,M,N,B\">למשכילים</span> <span class=\"variant\" data-siglas=\"O\">למשכיל</span></span> בזאת החכמה והיה לו לחדשם אולי נמנע <span class=\"apparatus-entry\" data-number=\"44\"><span class=\"variant\" data-siglas=\"P,F,M,N,B\">מזה</span><span class=\"variant\" data-siglas=\"O\">בזה</span></span> מפני <span class=\"apparatus-entry\" data-number=\"45\"><span class=\"variant\" data-siglas=\"F,M,P,B\" data-pipe-group=\"9\">העמל</span><span class=\"variant omitted\" data-siglas=\"O\" data-pipe-group=\"9\">om.</span> <span class=\"variant\" data-siglas=\"N\" data-pipe-group=\"10\">העול</span><span class=\"variant omitted\" data-siglas=\"O\" data-pipe-group=\"10\">om.</span></span> <span class=\"apparatus-entry\" data-number=\"46\"><span class=\"variant\" data-siglas=\"P,F,M,N,B\" data-pipe-group=\"11\">או מפני</span><span class=\"variant omitted\" data-siglas=\"O\" data-pipe-group=\"11\">om.</span></span> מונעים אחרים</span>. <span class=\"sentence\" data-number=\"22\">גם ראיתי <span class=\"apparatus-entry\" data-number=\"47\"><span class=\"variant\" data-siglas=\"P,F,M,N,B\">בתקון</span> <span class=\"variant\" data-siglas=\"O\">כתוב בתקון</span></span> אשר עשה כי היה <span class=\"apparatus-entry\" data-number=\"48\"><span class=\"variant\" data-siglas=\"F,M,P,B\">מספק</span> <span class=\"variant\" data-siglas=\"N,O\">מסופק</span></span> אם <span class=\"apparatus-entry\" data-number=\"49\"><span class=\"variant\" data-siglas=\"P,F,M,N,B\">ארמניות</span> <span class=\"variant\" data-siglas=\"O\">ארמאניות</span></span> עשה אלו הלוחות לפי שנות <span class=\"apparatus-entry\" data-number=\"50\"><span class=\"variant\" data-siglas=\"P,M,F,O\">הקבטים</span> <span class=\"variant\" data-siglas=\"B\">הקבטיס?</span> <span class=\"variant\" data-siglas=\"N\">הקכטיים</span></span> <span class=\"apparatus-entry\" data-number=\"51\"><span class=\"variant\" data-siglas=\"P,F,M,N,B\">ששנתם</span><span class=\"variant\" data-siglas=\"O\">שנתם</span></span> אינה כי אם שס\"ה יום או לפי שנות אלסכנדר</span>. </div>\n<div class=\"paragraph\" data-number=\"7\"><span class=\"sentence\" data-number=\"23\">סוף דבר הנה <span class=\"apparatus-entry\" data-number=\"52\"><span class=\"variant\" data-siglas=\"F,M,P,B\">אלו שני</span> <span class=\"variant\" data-siglas=\"N,O\">שני אלו</span></span> הלוחות הם ביד <span class=\"apparatus-entry\" data-number=\"53\"><span class=\"variant\" data-siglas=\"P,F,M,N,O\">אנשים רבים</span> <span class=\"variant\" data-siglas=\"B\">אנשים</span></span> אינם מקבלים שום תועלת בהם</span>, <span class=\"sentence\" data-number=\"24\">אבל לפי שראיתי אותם יש להם שגיאות רבות ואם יראה בעת אחת שיהיה <span class=\"variant\" data-siglas=\"P,F,M,N,B\">הכוכב</span> <span class=\"variant\" data-siglas=\"O\">הככב</span> במקום הראוי לו או קרוב ממנו <span class=\"apparatus-entry\" data-number=\"54\"><span class=\"variant\" data-siglas=\"P,M,B\">הוא בעת</span> <span class=\"variant\" data-siglas=\"F\">בכת</span> <span class=\"variant\" data-siglas=\"N,O\">הנה בעת</span></span> אחרת ימצא בו חלוף גדול</span>. <span class=\"sentence\" data-number=\"25\">לכן טרחתי לכבוד המחלים פני לשבר הלוחות ההם <span class=\"apparatus-entry\" data-number=\"55\"><span class=\"variant\" data-siglas=\"P,F,M,N,B\">ולעשותם</span> <span class=\"variant\" data-siglas=\"O\">ולעשות</span></span> חדשות ולהיות התחלתם אחר אלף ושלש מאות <span class=\"apparatus-entry\" data-number=\"56\"><span class=\"variant\" data-siglas=\"P\">לשנות</span> <span class=\"variant\" data-siglas=\"F,N,B,O\">לשנת</span><span class=\"variant\" data-siglas=\"M\">שנה לשנת</span></span> ההגשמה <span class=\"apparatus-entry\" data-number=\"57\"><span class=\"variant\" data-siglas=\"O+\">והיא שנת ה' אלף ס' לעולם</span></span></span> <span class=\"sentence\" data-number=\"26\">ולכתוב בסוף דרך התקון לכל <span class=\"apparatus-entry\" data-number=\"58\"><span class=\"variant\" data-siglas=\"P,F,M,N,B\">כוכב וכוכב</span> <span class=\"variant\" data-siglas=\"O\">ככב</span></span> אחר עבור <span class=\"apparatus-entry\" data-number=\"59\"><span class=\"variant\" data-siglas=\"F,M,P,B\">שנת</span> <span class=\"variant\" data-siglas=\"N,O\">שנות</span></span> הסבוב אשר כתוב באלו הלוחות</span> <span class=\"sentence\" data-number=\"27\"><span class=\"apparatus-entry\" data-number=\"60\"><span class=\"variant\" data-siglas=\"F,M,P,B\">אבל</span> <span class=\"variant\" data-siglas=\"O\">ואולם</span> <span class=\"variant\" data-siglas=\"N\">אולם</span></span> <span class=\"variant\" data-siglas=\"P,F,M,N,B\">צריכים</span> <span class=\"variant\" data-siglas=\"O\">צריכין</span> אנו להחזיק טובה לראשונים שהם הראו לנו <span class=\"apparatus-entry\" data-number=\"61\"><span class=\"variant\" data-siglas=\"F,M,P,B,O\">את הדרך</span> <span class=\"variant\" data-siglas=\"N\">הדרך</span></span> אשר נלך בה ואת המעשה אשר נעשה <span class=\"apparatus-entry\" data-number=\"62\"><span class=\"variant\" data-siglas=\"O+\">וחובין שש כנפים שנת ה' אלף ק\"כ לעולם</span></span></span>. <span class=\"sentence\" data-number=\"28\">ובלוחות הירח נטיתי מדרכיהם כי הם עשו דרך קרובה לדעת מקומה במהלכה השוה ולא <span class=\"apparatus-entry\" data-number=\"63\"><span class=\"variant\" data-siglas=\"P,F,M,N,B\">הקלו</span><span class=\"variant\" data-siglas=\"O\">הקדו</span></span> בתקונה כלל וזה דרכם בה <span class=\"apparatus-entry\" data-number=\"64\"><span class=\"variant\" data-siglas=\"P,F,N\">שיהיה קצרה</span> <span class=\"variant\" data-siglas=\"B,M,O\">קצרה</span></span> וארוכה</span>. <span class=\"sentence\" data-number=\"29\">ואני עשיתי דרך ארוכה וקצרה כי הארכתי בלוחות התקון כדי שיהיה נקל לדעת מקומה האמתי <span class=\"apparatus-entry\" data-number=\"65\"><span class=\"variant\" data-siglas=\"P,F,M,N,B\">לכל יום ויום</span> <span class=\"variant\" data-siglas=\"O\">בכל יום</span></span> בלי שום טורח <span class=\"variant\" data-siglas=\"P,F,M,N,B\" data-pipe-group=\"12\">ועמל</span><span class=\"variant omitted\" data-siglas=\"O\" data-pipe-group=\"12\">om.</span>. <span class=\"variant\" data-siglas=\"P,F,N,B,O\" data-pipe-group=\"13\">וזה החלי לעשות ובאלהים העזר</span><span class=\"variant omitted\" data-siglas=\"M\" data-pipe-group=\"13\">om.</span></span>.</div>";
+        const selectedSigla = ["B","F","M","N","O","P"];
+        const allWitnesses = ["B","F","M","N","O","O+","P","P*"];
+        let currentWitness = 'B';
+        let showApparatus = true;
+        
+        // Core functions (embedded)
+        
+        function selectWitness(witness) {
+            currentWitness = witness;
+            
+            // Update sigla navigation active state
+            document.querySelectorAll('.sigla-item').forEach(item => {
+                item.classList.toggle('active', item.getAttribute('data-witness') === witness);
+            });
+            
+            updateStandaloneView();
+        }
+        
+        function updateStandaloneView() {
+            const readingHtml = renderReading(htmlBody, currentWitness);
+            const apparatusHtml = renderApparatus(htmlBody, currentWitness);
+
+            document.getElementById('reading-area').innerHTML = readingHtml;
+            document.getElementById('apparatus-area').innerHTML = apparatusHtml;
+
+            applyWitnessVisibility(currentWitness);
+
+            // Re-setup navigation and hover after content update
+            setupStandaloneNavigation();
+            setupStandaloneHoverPreview();
+        }
+        
+        function renderReading(htmlBody, requested) {
+            const root = document.createElement('div');
+            root.innerHTML = htmlBody;
+            const base = requested.endsWith('*') ? requested.slice(0, -1) : requested;
+
+            // Collect paragraphs and their ordering info for the selected witness
+            var paragraphs = Array.from(root.querySelectorAll('div.paragraph'));
+            const paragraphOrder = [];
+
+            paragraphs.forEach(function(paragraph, originalIndex) {
+                var isOmitted = false;
+                var targetPosition = null;
+
+                // Check for adjusted-paragraph marker
+                const adjustedEl = paragraph.querySelector('span.adjusted-paragraph');
+                if (adjustedEl) {
+                    // Check if omitted for this witness
+                    const omitted = adjustedEl.getAttribute('data-omitted') || '';
+                    const omittedList = omitted.split(',').filter(function(s) { return s; });
+                    isOmitted = omittedList.some(function(s) { return s === base || s === requested; });
+
+                    // Check if has specific position for this witness
+                    const paras = adjustedEl.getAttribute('data-paras') || '';
+                    paras.split(',').filter(function(p) { return p; }).forEach(function(part) {
+                        const match = part.match(/^([A-Z]\*?)(\d+)$/);
+                        if (match && (match[1] === base || match[1] === requested)) {
+                            targetPosition = parseInt(match[2], 10);
+                        }
+                    });
+                }
+
+                paragraphOrder.push({
+                    element: paragraph,
+                    originalIndex: originalIndex,
+                    targetPosition: targetPosition,
+                    isOmitted: isOmitted
+                });
+            });
+
+            // Filter out omitted paragraphs completely
+            const nonOmitted = paragraphOrder.filter(function(p) { return !p.isOmitted; });
+
+            // Sort paragraphs: those with explicit positions go to their target, others stay in relative order
+            const withPosition = nonOmitted.filter(function(p) { return p.targetPosition !== null; });
+            const withoutPosition = nonOmitted.filter(function(p) { return p.targetPosition === null; });
+
+            // Build final order
+            const finalOrder = [];
+            var nextSlot = 1;
+
+            withPosition.sort(function(a, b) { return a.targetPosition - b.targetPosition; });
+
+            var positionedIdx = 0;
+            var unpositionedIdx = 0;
+
+            while (positionedIdx < withPosition.length || unpositionedIdx < withoutPosition.length) {
+                if (positionedIdx < withPosition.length && withPosition[positionedIdx].targetPosition === nextSlot) {
+                    finalOrder.push(withPosition[positionedIdx]);
+                    positionedIdx++;
+                } else if (unpositionedIdx < withoutPosition.length) {
+                    finalOrder.push(withoutPosition[unpositionedIdx]);
+                    unpositionedIdx++;
+                } else if (positionedIdx < withPosition.length) {
+                    finalOrder.push(withPosition[positionedIdx]);
+                    positionedIdx++;
+                }
+                nextSlot++;
+            }
+
+            // Clear root and append paragraphs in new order
+            root.innerHTML = '';
+            finalOrder.forEach(function(pInfo, newIndex) {
+                const paragraph = pInfo.element;
+
+                // Add ID and paragraph number (using new order)
+                paragraph.id = 'para-' + newIndex;
+                paragraph.setAttribute('data-number', newIndex + 1);
+
+                // Remove any existing paragraph-number span
+                const existingNum = paragraph.querySelector('.paragraph-number');
+                if (existingNum) existingNum.remove();
+
+                const paragraphSpan = document.createElement('span');
+                paragraphSpan.className = 'paragraph-number';
+                paragraphSpan.textContent = '§' + (newIndex + 1) + ' ';
+                paragraph.insertBefore(paragraphSpan, paragraph.firstChild);
+
+                // Add sentence numbers with IDs
+                const sentences = paragraph.querySelectorAll('span.sentence');
+                sentences.forEach(function(sentence, sIndex) {
+                    const sentenceNum = sIndex + 1;
+                    sentence.id = 'para-' + newIndex + '-sent-' + sIndex;
+
+                    // Remove existing sentence-number span
+                    const existingSentNum = sentence.querySelector('.sentence-number');
+                    if (existingSentNum) existingSentNum.remove();
+
+                    const sentenceSpan = document.createElement('span');
+                    sentenceSpan.className = 'sentence-number';
+                    sentenceSpan.textContent = sentenceNum;
+                    sentence.insertBefore(sentenceSpan, sentence.firstChild);
+                });
+
+                root.appendChild(paragraph);
+            });
+
+            return root.innerHTML;
+        }
+        
+        function renderApparatus(htmlBody, requested) {
+            const base = requested.endsWith('*') ? requested.slice(0, -1) : requested;
+            const container = document.createElement('div');
+            container.innerHTML = htmlBody;
+
+            var html = '<div class="apparatus-title">Critical Apparatus</div>';
+
+            // Apply the same paragraph ordering logic as renderReading
+            var paragraphs = Array.from(container.querySelectorAll('div.paragraph'));
+            const paragraphOrder = [];
+
+            paragraphs.forEach(function(paragraph, originalIndex) {
+                var isOmitted = false;
+                var targetPosition = null;
+
+                const adjustedEl = paragraph.querySelector('span.adjusted-paragraph');
+                if (adjustedEl) {
+                    const omitted = adjustedEl.getAttribute('data-omitted') || '';
+                    const omittedList = omitted.split(',').filter(function(s) { return s; });
+                    isOmitted = omittedList.some(function(s) { return s === base || s === requested; });
+
+                    const paras = adjustedEl.getAttribute('data-paras') || '';
+                    paras.split(',').filter(function(p) { return p; }).forEach(function(part) {
+                        const match = part.match(/^([A-Z]\*?)(\d+)$/);
+                        if (match && (match[1] === base || match[1] === requested)) {
+                            targetPosition = parseInt(match[2], 10);
+                        }
+                    });
+                }
+
+                paragraphOrder.push({
+                    element: paragraph,
+                    originalIndex: originalIndex,
+                    targetPosition: targetPosition,
+                    isOmitted: isOmitted
+                });
+            });
+
+            // Filter out omitted paragraphs completely
+            const nonOmitted = paragraphOrder.filter(function(p) { return !p.isOmitted; });
+
+            // Sort paragraphs
+            const withPosition = nonOmitted.filter(function(p) { return p.targetPosition !== null; });
+            const withoutPosition = nonOmitted.filter(function(p) { return p.targetPosition === null; });
+
+            const finalOrder = [];
+            var nextSlot = 1;
+
+            withPosition.sort(function(a, b) { return a.targetPosition - b.targetPosition; });
+
+            var positionedIdx = 0;
+            var unpositionedIdx = 0;
+
+            while (positionedIdx < withPosition.length || unpositionedIdx < withoutPosition.length) {
+                if (positionedIdx < withPosition.length && withPosition[positionedIdx].targetPosition === nextSlot) {
+                    finalOrder.push(withPosition[positionedIdx]);
+                    positionedIdx++;
+                } else if (unpositionedIdx < withoutPosition.length) {
+                    finalOrder.push(withoutPosition[unpositionedIdx]);
+                    unpositionedIdx++;
+                } else if (positionedIdx < withPosition.length) {
+                    finalOrder.push(withPosition[positionedIdx]);
+                    positionedIdx++;
+                }
+                nextSlot++;
+            }
+
+            // Process paragraphs in the reordered sequence
+            finalOrder.forEach(function(pInfo, pIndex) {
+                const paragraph = pInfo.element;
+                const sentences = paragraph.querySelectorAll('span.sentence');
+                const notes = paragraph.querySelectorAll('span.note');
+                const adjustedParagraphs = paragraph.querySelectorAll('span.adjusted-paragraph');
+
+                const hasApparatusContent = Array.from(sentences).some(function(s) {
+                    return s.querySelectorAll('span.apparatus-entry').length > 0;
+                }) || notes.length > 0 || adjustedParagraphs.length > 0;
+
+                if (!hasApparatusContent) return;
+
+                html += '<div class="apparatus-paragraph">';
+                html += '<div class="apparatus-paragraph-header" data-paragraph="' + (pIndex + 1) + '">§' + (pIndex + 1) + '</div>';
+
+                // Process sentences with apparatus entries
+                const sentencesWithApparatus = Array.from(sentences).filter(function(s) {
+                    return s.querySelectorAll('span.apparatus-entry').length > 0;
+                });
+
+                if (sentencesWithApparatus.length > 0) {
+                    html += '<ol class="apparatus-sentences">';
+
+                    sentencesWithApparatus.forEach(function(sentence, sIndex) {
+                        const actualSentenceIndex = Array.from(sentences).indexOf(sentence);
+                        const apparatusEntries = sentence.querySelectorAll('span.apparatus-entry');
+
+                        if (apparatusEntries.length > 0) {
+                            html += '<li value="' + (actualSentenceIndex + 1) + '" class="apparatus-sentence apparatus-entry" id="app-para-' + pIndex + '-sent-' + actualSentenceIndex + '" data-paragraph="' + (pIndex + 1) + '" data-sentence="' + (actualSentenceIndex + 1) + '">';
+
+                            apparatusEntries.forEach(function(entry, eIndex) {
+                                html += '<ul class="apparatus-variants">';
+
+                                var variants = Array.from(entry.querySelectorAll('span.variant'));
+
+                                // Split variants by pipe-group to keep each pipe-syntax pair separate
+                                var pipeGroups = new Map();
+                                var ungroupedVariants = [];
+
+                                variants.forEach(function(variant) {
+                                    var group = variant.getAttribute('data-pipe-group');
+                                    if (group) {
+                                        if (!pipeGroups.has(group)) pipeGroups.set(group, []);
+                                        pipeGroups.get(group).push(variant);
+                                    } else {
+                                        ungroupedVariants.push(variant);
+                                    }
+                                });
+
+                                // Helper: process a set of variants into an apparatus line
+                                function renderVariantLine(variantSet) {
+                                    var variantGroups = new Map();
+                                    variantSet.forEach(function(variant) {
+                                        var clone = variant.cloneNode(true);
+                                        var noteEls = clone.querySelectorAll('.note');
+                                        noteEls.forEach(function(n) { n.remove(); });
+                                        var text = clone.textContent;
+                                        var siglas = variant.getAttribute('data-siglas').split(',');
+                                        if (!variantGroups.has(text)) {
+                                            variantGroups.set(text, []);
+                                        }
+                                        variantGroups.get(text).push.apply(variantGroups.get(text), siglas);
+                                    });
+
+                                    var sortedVariants = Array.from(variantGroups.entries()).sort(function(a, b) {
+                                        var siglasA = a[1], siglasB = b[1];
+                                        var hasRequestedA = siglasA.some(function(s) {
+                                            return s === requested || (requested.endsWith('*') && s === base) || (!requested.endsWith('*') && s === requested + '*');
+                                        });
+                                        var hasRequestedB = siglasB.some(function(s) {
+                                            return s === requested || (requested.endsWith('*') && s === base) || (!requested.endsWith('*') && s === requested + '*');
+                                        });
+                                        if (hasRequestedA && !hasRequestedB) return -1;
+                                        if (!hasRequestedA && hasRequestedB) return 1;
+                                        return 0;
+                                    });
+
+                                    var lemmaText = null;
+                                    var variantReadings = [];
+                                    sortedVariants.forEach(function(entry) {
+                                        var text = entry[0], siglas = entry[1];
+                                        var isChosen = siglas.some(function(s) {
+                                            return s === requested || (requested.endsWith('*') && s === base) || (!requested.endsWith('*') && s === requested + '*');
+                                        });
+                                        if (isChosen) {
+                                            lemmaText = text;
+                                        } else {
+                                            variantReadings.push({ text: text, siglas: siglas });
+                                        }
+                                    });
+
+                                    if (variantReadings.length > 0) {
+                                        var lemmaDisplay = lemmaText === 'om.' ? '<span class="omission">' + lemmaText + '</span>' : (lemmaText || '');
+                                        html += '<li><span class="lemma">' + lemmaDisplay + ']</span> ';
+                                        var variantParts = variantReadings.map(function(v) {
+                                            var display = v.text === 'om.' ? '<span class="omission">' + v.text + '</span>' : v.text;
+                                            var sigSpans = v.siglas.map(function(s) {
+                                                return '<span class="sigla-variant">' + s + '</span>';
+                                            }).join(', ');
+                                            return display + ' ' + sigSpans;
+                                        });
+                                        html += variantParts.join('; ');
+                                        html += '</li>';
+                                    }
+                                }
+
+                                // Process each pipe group as a separate apparatus line
+                                pipeGroups.forEach(function(groupVariants) {
+                                    renderVariantLine(groupVariants);
+                                });
+
+                                // Process ungrouped variants together
+                                if (ungroupedVariants.length > 0) {
+                                    renderVariantLine(ungroupedVariants);
+                                }
+
+                                // Add notes that belong to this apparatus entry
+                                var entryNotes = entry.querySelectorAll('span.note');
+                                entryNotes.forEach(function(note) {
+                                    var lemma = note.getAttribute('data-lemma');
+                                    if (lemma) {
+                                        html += '<div class="apparatus-note">&bull; <span class="lemma">' + lemma + ']</span> ' + note.textContent + '</div>';
+                                    } else {
+                                        html += '<div class="apparatus-note">&bull; §' + (pIndex + 1) + '.' + (actualSentenceIndex + 1) + '.' + (eIndex + 1) + ': ' + note.textContent + '</div>';
+                                    }
+                                });
+
+                                html += '</ul>';
+                            });
+
+                            html += '</li>';
+                        }
+                    });
+
+                    html += '</ol>';
+                }
+
+                // Add paragraph-level notes
+                const paragraphLevelNotes = Array.from(notes).filter(function(note) {
+                    return !note.closest('.apparatus-entry');
+                });
+
+                paragraphLevelNotes.forEach(function(note) {
+                    var lemma = note.getAttribute('data-lemma');
+                    if (lemma) {
+                        html += '<div class="apparatus-note">&bull; <span class="lemma">' + lemma + ']</span> ' + note.textContent + '</div>';
+                    } else {
+                        html += '<div class="apparatus-note">&bull; §' + (pIndex + 1) + ': ' + note.textContent + '</div>';
+                    }
+                });
+
+                // Add paragraph overrides and omissions
+                adjustedParagraphs.forEach(function(adj) {
+                    const paras = adj.getAttribute('data-paras');
+                    const omitted = adj.getAttribute('data-omitted');
+
+                    if (paras) {
+                        const parts = paras.split(',').filter(function(p) { return p; }).map(function(part) {
+                            const match = part.match(/^([A-Z]\*?)(\d+)$/);
+                            return match ? '§' + match[2] + ' in ' + match[1] : part;
+                        });
+                        if (parts.length > 0) {
+                            html += '<div class="apparatus-note">&bull; §' + (pIndex + 1) + ' appears as ' + parts.join('; ') + '</div>';
+                        }
+                    }
+
+                    if (omitted) {
+                        const omittedList = omitted.split(',').filter(function(s) { return s; });
+                        if (omittedList.length > 0) {
+                            const siglaList = omittedList.join(', ');
+                            html += '<div class="apparatus-note apparatus-omission">&bull; §' + (pIndex + 1) + ' <em>om.</em> ' + siglaList + '</div>';
+                        }
+                    }
+                });
+
+                html += '</div>';
+            });
+
+            return html;
+        }
+
+        function applyWitnessVisibility(selectedWitness) {
+            // Hide all variants by default
+            document.querySelectorAll('.variant').forEach(variant => {
+                variant.style.display = 'none';
+            });
+            
+            // Show variants that match the selected witness
+            document.querySelectorAll('.variant').forEach(variant => {
+                const siglas = variant.getAttribute('data-siglas');
+                if (siglas) {
+                    const siglaList = siglas.split(',').map(s => s.trim());
+                    
+                    // Handle corrected manuscript precedence: if selected witness is P and variant has P*, hide it
+                    const baseWitness = selectedWitness.replace('*', '');
+                    if (selectedWitness === baseWitness && siglaList.includes(selectedWitness + '*')) {
+                        variant.style.display = 'none';
+                        return;
+                    }
+                    
+                    // Handle corrected manuscript fallback: if selected witness is P* and variant has P (but not P*), show it
+                    if (selectedWitness.endsWith('*') && siglaList.includes(baseWitness) && !siglaList.includes(selectedWitness)) {
+                        variant.style.display = variant.classList.contains('omitted') ? 'inline-block' : 'inline';
+                        return;
+                    }
+
+                    // Standard matching: show if sigla list contains the selected witness
+                    if (siglaList.includes(selectedWitness)) {
+                        variant.style.display = variant.classList.contains('omitted') ? 'inline-block' : 'inline';
+                    }
+                }
+            });
+        }
+        
+        function setupStandaloneNavigation() {
+            const content = document.getElementById('reading-area');
+            const apparatusArea = document.getElementById('apparatus-area');
+            let lastHighlightedSentence = null;
+            let lastHighlightedApp = null;
+
+            // Add click listeners for navigation in reading area
+            content.addEventListener('click', function(e) {
+                let target = e.target;
+
+                // Navigate up the DOM to find relevant elements
+                while (target && target !== content) {
+                    // Click on sentence numbers or anywhere in sentence
+                    if (target.classList.contains('sentence-number') || target.classList.contains('sentence')) {
+                        const sentence = target.classList.contains('sentence') ? target : target.closest('.sentence');
+                        if (!sentence) {
+                            target = target.parentElement;
+                            continue;
+                        }
+                        const sentenceId = sentence.id;
+                        const match = sentenceId.match(/para-(\d+)-sent-(\d+)/);
+                        if (match) {
+                            const paraNum = parseInt(match[1]);
+                            const sentNum = parseInt(match[2]);
+                            const appElement = document.getElementById('app-para-' + paraNum + '-sent-' + sentNum);
+                            if (appElement) {
+                                // Only clear if clicking a different sentence
+                                if (lastHighlightedSentence !== sentence || lastHighlightedApp !== appElement) {
+                                    clearHighlights();
+                                    highlightElement(sentence);
+                                    highlightElement(appElement);
+                                    lastHighlightedSentence = sentence;
+                                    lastHighlightedApp = appElement;
+                                }
+                                appElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            }
+                        }
+                        return;
+                    }
+
+                    // Click on paragraph numbers
+                    if (target.classList.contains('paragraph-number')) {
+                        const paragraph = target.closest('.paragraph');
+                        if (paragraph) {
+                            const paraNumber = paragraph.getAttribute('data-number');
+                            const appParagraphHeader = document.querySelector('.apparatus-paragraph-header[data-paragraph="' + paraNumber + '"]');
+                            if (appParagraphHeader) {
+                                const appParagraph = appParagraphHeader.parentElement;
+                                // Only clear if clicking a different paragraph
+                                if (lastHighlightedSentence !== paragraph || lastHighlightedApp !== appParagraph) {
+                                    clearHighlights();
+                                    highlightElement(paragraph);
+                                    highlightElement(appParagraph);
+                                    lastHighlightedSentence = paragraph;
+                                    lastHighlightedApp = appParagraph;
+                                }
+                                appParagraphHeader.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            }
+                        }
+                        return;
+                    }
+
+                    target = target.parentElement;
+                }
+            });
+
+            // Add click listeners for navigation in apparatus area
+            if (apparatusArea) {
+                apparatusArea.addEventListener('click', function(e) {
+                    let target = e.target;
+
+                    while (target && target !== apparatusArea) {
+                        // Click on apparatus sentence
+                        if (target.classList.contains('apparatus-sentence') && target.id) {
+                            const sentenceId = target.id;
+                            const match = sentenceId.match(/app-para-(\d+)-sent-(\d+)/);
+                            if (match) {
+                                const paraNum = parseInt(match[1]);
+                                const sentNum = parseInt(match[2]);
+                                const readingSentence = document.getElementById('para-' + paraNum + '-sent-' + sentNum);
+                                const appElement = document.getElementById(target.id);
+                                if (readingSentence) {
+                                    // Only clear if clicking a different sentence
+                                    if (lastHighlightedSentence !== readingSentence || lastHighlightedApp !== appElement) {
+                                        clearHighlights();
+                                        highlightElement(readingSentence);
+                                        highlightElement(appElement);
+                                        lastHighlightedSentence = readingSentence;
+                                        lastHighlightedApp = appElement;
+                                    }
+                                    readingSentence.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                }
+                            }
+                            return;
+                        }
+
+                        // Click on apparatus paragraph header
+                        if (target.classList.contains('apparatus-paragraph-header')) {
+                            const paraNumber = target.getAttribute('data-paragraph');
+                            const readingParagraph = document.querySelector('.paragraph[data-number="' + paraNumber + '"]');
+                            const appParagraph = target.parentElement;
+                            if (readingParagraph) {
+                                // Only clear if clicking a different paragraph
+                                if (lastHighlightedSentence !== readingParagraph || lastHighlightedApp !== appParagraph) {
+                                    clearHighlights();
+                                    highlightElement(readingParagraph);
+                                    highlightElement(appParagraph);
+                                    lastHighlightedSentence = readingParagraph;
+                                    lastHighlightedApp = appParagraph;
+                                }
+                                readingParagraph.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            }
+                            return;
+                        }
+
+                        target = target.parentElement;
+                    }
+                });
+            }
+        }
+        
+        function setupStandaloneHoverPreview() {
+            ensureHoverPreviewEl();
+            const content = document.getElementById('reading-area');
+            const apparatusArea = document.getElementById('apparatus-area');
+            
+            // Add word-level hover effects for sentences with apparatus entries
+            const paragraphs = document.querySelectorAll('.paragraph');
+            paragraphs.forEach((paragraph, pIndex) => {
+                const sentences = paragraph.querySelectorAll('.sentence');
+                sentences.forEach((sentence, sIndex) => {
+                    const hasApparatus = sentence.querySelectorAll('.apparatus-entry').length > 0;
+                    const hasNotes = sentence.parentElement.querySelectorAll('.note').length > 0;
+                    const hasOverrideNotes = sentence.parentElement.querySelectorAll('.adjusted-paragraph').length > 0;
+                    
+                    // Add hover for sentences that have apparatus entries OR notes OR paragraph overrides
+                    if (hasApparatus || hasNotes || hasOverrideNotes) {
+                        sentence.addEventListener('mouseenter', function () {
+                            let html = '';
+                            
+                            if (hasApparatus) {
+                                const entry = document.querySelector('#app-para-' + pIndex + '-sent-' + sIndex);
+                                if (entry) {
+                                    html = generateHoverContent(entry);
+                                }
+                            }
+                            
+                            // If the sentence has notes or overrides but no apparatus, show them
+                            if ((hasNotes || hasOverrideNotes) && !hasApparatus) {
+                                // Create a simple hover with just the sentence number and notes
+                                html = '<div class="hover-entry">' +
+                                      '<span class="hover-number">' + (pIndex + 1) + '.' + (sIndex + 1) + '</span>' +
+                                      '<span class="hover-text">Notes</span>' +
+                                      '</div>';
+                                
+                                // Add regular notes
+                                if (hasNotes) {
+                                    const sentenceNotes = this.parentElement.querySelectorAll('.note');
+                                    sentenceNotes.forEach(note => {
+                                        html += '<div class="hover-note"><span class="note-label">Note:</span> <span class="note-text">' + note.textContent + '</span></div>';
+                                    });
+                                }
+                                
+                                // Add paragraph override notes
+                                if (hasOverrideNotes) {
+                                    const adjustedParagraphs = this.parentElement.querySelectorAll('.adjusted-paragraph');
+                                    adjustedParagraphs.forEach(adj => {
+                                        const paras = adj.getAttribute('data-paras');
+                                        if (paras) {
+                                            const parts = paras.split(',').map(part => {
+                                                const match = part.match(/^([A-Z])(\d+)$/);
+                                                return match ? '§' + match[2] + ' in ' + match[1] : part;
+                                            });
+                                            html += '<div class="hover-note"><span class="note-label">Note:</span> <span class="note-text">§' + (pIndex + 1) + ' appears as ' + parts.join('; ') + '</span></div>';
+                                        }
+                                    });
+                                }
+                            }
+                            
+                            if (html) {
+                                showHoverPreview(html, this);
+                            }
+                        });
+                        
+                        sentence.addEventListener('mouseleave', function () {
+                            hideHoverPreview();
+                        });
+                    }
+                });
+            });
+            
+            // Hover events for reading area (legacy support for sentence numbers and apparatus entries)
+            content.addEventListener('mouseover', function(e) {
+                let target = e.target;
+                
+                // Navigate up the DOM to find hoverable elements
+                while (target && target !== content) {
+                    // Hover on sentence numbers
+                    if (target.classList.contains('sentence-number')) {
+                        const sentence = target.parentElement;
+                        const sentenceId = sentence.id;
+                        const match = sentenceId.match(/para-(\d+)-sent-(\d+)/);
+                        if (match) {
+                            const paraNum = parseInt(match[1]);
+                            const sentNum = parseInt(match[2]);
+                            const appElement = document.getElementById('app-para-' + paraNum + '-sent-' + sentNum);
+                            if (appElement) {
+                                showHoverPreview(generateHoverContent(appElement), target);
+                            }
+                        }
+                        return;
+                    }
+
+                    // Hover on apparatus entries in reading text
+                    if (target.classList.contains('apparatus-entry')) {
+                        const sentence = target.closest('.sentence');
+                        if (sentence) {
+                            const sentenceId = sentence.id;
+                            const match = sentenceId.match(/para-(\d+)-sent-(\d+)/);
+                            if (match) {
+                                const paraNum = parseInt(match[1]);
+                                const sentNum = parseInt(match[2]);
+                                const appElement = document.getElementById('app-para-' + paraNum + '-sent-' + sentNum);
+                                if (appElement) {
+                                    showHoverPreview(generateHoverContent(appElement), target);
+                                }
+                            }
+                        }
+                        return;
+                    }
+                    
+                    target = target.parentElement;
+                }
+            });
+            
+            // Hover events for apparatus area
+            if (apparatusArea) {
+                apparatusArea.addEventListener('mouseover', function(e) {
+                    let target = e.target;
+                    
+                    while (target && target !== apparatusArea) {
+                        // Hover on apparatus sentence titles or apparatus sentences
+                        if (target.classList.contains('apparatus-sentence-title') || target.classList.contains('apparatus-sentence')) {
+                            const appSentence = target.classList.contains('apparatus-sentence') ? target : target.closest('.apparatus-sentence');
+                            if (appSentence) {
+                                const sentenceId = appSentence.id;
+                                const match = sentenceId.match(/app-para-(\d+)-sent-(\d+)/);
+                                if (match) {
+                                    const paraNum = parseInt(match[1]);
+                                    const sentNum = parseInt(match[2]);
+                                    const readingSentence = document.getElementById('para-' + paraNum + '-sent-' + sentNum);
+                                    if (readingSentence) {
+                                        showHoverPreview(generateReadingHoverContent(readingSentence, paraNum, sentNum), target);
+                                    }
+                                }
+                            }
+                            return;
+                        }
+                        
+                        target = target.parentElement;
+                    }
+                });
+                
+                apparatusArea.addEventListener('mouseout', function(e) {
+                    hideHoverPreview();
+                });
+            }
+            
+            content.addEventListener('mouseout', function(e) {
+                hideHoverPreview();
+            });
+        }
+        
+        
+        function ensureHoverPreviewEl() {
+            if (document.getElementById('hoverPreview')) return;
+            const d = document.createElement('div');
+            d.id = 'hoverPreview';
+            document.body.appendChild(d);
+        }
+        
+        function showHoverPreview(content, element) {
+            const hp = document.getElementById('hoverPreview');
+            if (!hp) return;
+            
+            hp.innerHTML = content;
+            hp.style.display = 'block';
+            
+            const rect = element.getBoundingClientRect();
+            const hpRect = hp.getBoundingClientRect();
+            
+            let left = rect.left + rect.width / 2 - hpRect.width / 2;
+            let top = rect.bottom + 6;
+            
+            // Keep within viewport
+            left = Math.max(8, Math.min(left, window.innerWidth - hpRect.width - 8));
+            top = Math.max(8, Math.min(top, window.innerHeight - hpRect.height - 8));
+            
+            hp.style.left = left + 'px';
+            hp.style.top = top + 'px';
+        }
+        
+        function hideHoverPreview() {
+            const hp = document.getElementById('hoverPreview');
+            if (hp) hp.style.display = 'none';
+        }
+        
+        function generateHoverContent(apparatusElement) {
+            const variants = apparatusElement.querySelectorAll('li');
+            let content = '';
+            
+            variants.forEach((variant, index) => {
+                content += '<div class="hover-entry">';
+                content += '<span class="hover-number">' + (index + 1) + '.</span>';
+                content += '<span class="hover-text">' + variant.innerHTML + '</span>';
+                content += '</div>';
+                if (index < variants.length - 1) {
+                    content += '<div class="hover-separator"></div>';
+                }
+            });
+            
+            return content;
+        }
+        
+        function generateReadingHoverContent(readingSentence, paraNum, sentNum) {
+            if (!readingSentence) return '';
+            
+            // Get the text content of the sentence, showing the current witness reading
+            let sentenceText = '';
+            const sentenceClone = readingSentence.cloneNode(true);
+            
+            // Remove the sentence number from the clone
+            const sentenceNumber = sentenceClone.querySelector('.sentence-number');
+            if (sentenceNumber) sentenceNumber.remove();
+            
+            // Get the text content, which will show the current witness's reading
+            sentenceText = sentenceClone.textContent.trim();
+            
+            // If the sentence is empty or very short, try to get more context
+            if (!sentenceText || sentenceText.length < 3) {
+                sentenceText = 'Sentence ' + sentNum;
+            }
+            
+            let content = '<div class="hover-entry">';
+            content += '<span class="hover-number">§' + paraNum + '.' + sentNum + '</span>';
+            content += '<span class="hover-text">' + sentenceText + '</span>';
+            content += '</div>';
+            
+            return content;
+        }
+        
+        function highlightElement(element) {
+            element.classList.add('clicked-highlight');
+        }
+        
+        function clearHighlights() {
+            document.querySelectorAll('.clicked-highlight').forEach(el => {
+                el.classList.remove('clicked-highlight');
+            });
+        }
+        
+        function renderSiglaItem(witnessSymbol, isReference) {
+            const siglaItem = document.createElement('li');
+            siglaItem.className = 'sigla-item' + (isReference ? ' reference-only' : '');
+            siglaItem.setAttribute('data-witness', witnessSymbol);
+
+            const witnessInfo = documentData.sigla ? documentData.sigla.find(s => s.symbol === witnessSymbol) : null;
+            if (witnessInfo) {
+                siglaItem.innerHTML =
+                    '<div class="sigla-header">' +
+                        (witnessInfo.short_title ? '<span class="sigla-short-title">' + witnessInfo.short_title + '</span>' : '') +
+                        ' <span class="sigla-symbol">' + witnessSymbol + '</span>' +
+                    '</div>' +
+                    (witnessInfo.long_title ? '<div class="sigla-long-title">' + witnessInfo.long_title + '</div>' : '');
+            } else {
+                const baseSymbol = witnessSymbol.replace('*', '');
+                const baseWitness = documentData.sigla ? documentData.sigla.find(s => s.symbol === baseSymbol) : null;
+                if (baseWitness && witnessSymbol.endsWith('*')) {
+                    siglaItem.innerHTML =
+                        '<div class="sigla-header">' +
+                            '<span class="sigla-short-title">' + (baseWitness.short_title ? baseWitness.short_title + '*' : witnessSymbol) + '</span>' +
+                            ' <span class="sigla-symbol">' + witnessSymbol + '</span>' +
+                            '</div>' +
+                            '<div class="sigla-long-title">Corrected reading' + (baseWitness.long_title ? ' - ' + baseWitness.long_title : '') + '</div>';
+                } else {
+                    siglaItem.innerHTML =
+                        '<div class="sigla-header">' +
+                            '<span class="sigla-short-title">' + witnessSymbol + '</span>' +
+                            ' <span class="sigla-symbol">' + witnessSymbol + '</span>' +
+                        '</div>';
+                }
+            }
+
+            if (!isReference) {
+                siglaItem.addEventListener('click', function() {
+                    selectWitness(witnessSymbol);
+                });
+            }
+
+            return siglaItem;
+        }
+
+        function populateWitnessLegend() {
+            const siglaNav = document.getElementById('sigla-navigation');
+            if (!siglaNav) return;
+
+            // Create sigla navigation structure
+            siglaNav.innerHTML = '<div class="sigla-title">Sigla</div><ul class="sigla-list" id="sigla-list"></ul>';
+            const siglaList = document.getElementById('sigla-list');
+
+            // Preserve user's chosen order from the export dialog (no re-sort)
+            selectedSigla.forEach(witnessSymbol => {
+                siglaList.appendChild(renderSiglaItem(witnessSymbol, false));
+            });
+
+            // Show unselected witnesses as reference-only
+            const unselected = (typeof allWitnesses !== 'undefined' ? allWitnesses : [])
+                .filter(w => !selectedSigla.includes(w));
+            if (unselected.length > 0) {
+                const separator = document.createElement('li');
+                separator.className = 'sigla-reference-separator';
+                separator.innerHTML = '<div class="sigla-title reference-title">Reference Sigla</div>';
+                siglaList.appendChild(separator);
+
+                unselected.forEach(witnessSymbol => {
+                    siglaList.appendChild(renderSiglaItem(witnessSymbol, true));
+                });
+            }
+        }
+    
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            populateWitnessLegend();
+            updateStandaloneView();
+            setupStandaloneNavigation();
+            setupStandaloneHoverPreview();
+            
+            // Set first witness as active
+            const firstSiglaItem = document.querySelector('.sigla-item');
+            if (firstSiglaItem) {
+                firstSiglaItem.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
